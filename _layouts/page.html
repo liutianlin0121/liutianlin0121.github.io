@@ -3,8 +3,10 @@ layout: default
 ---
 
 <article class="page">
-
+{% comment %} Set "show_title: false" in a page's front matter if the page has its own <h1>. {% endcomment %}
+{%- if page.title and page.show_title != false %}
   <h1>{{ page.title }}</h1>
+{%- endif %}
 
   <div class="entry">
     {{ content }}

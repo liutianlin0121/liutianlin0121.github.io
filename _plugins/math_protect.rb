@@ -1,63 +1,51 @@
-# Protect math expressions from Kramdown's emphasis/underscore processing.
+# Protect math from Kramdown.
 #
-# Problem: Kramdown GFM treats `_` inside inline $...$ math as emphasis markers,
-# breaking LaTeX subscripts. E.g., `$p_{Y_0}$` becomes `$p<em>{Y_0}$`.
+# Problem: Kramdown treats `_` inside inline $...$ math as emphasis, so
+# `$p_{Y_0}$` becomes `$p<em>{Y_0}$`.
 #
-# Solution: Before Kramdown processes the markdown, we replace all inline and
-# display math with placeholders (HTML comments). After Kramdown renders the
-# HTML, we restore the original math expressions. KaTeX's auto-render then
-# processes them on the client side.
+# Solution: before Kramdown runs, swap every math expression for an HTML comment.
+# Right after it has run, put the math back. MathJax renders it in the browser.
 #
-# This also makes the `\_` escaping hack unnecessary. You can write plain `_`
-# for subscripts in math: `$p_{Y_0}$` instead of `$p\_{Y_0}$`.
+# The math goes back at :post_convert, not :post_render, so that everything that
+# reuses a post's content (the page itself, the RSS feed, the search index) gets
+# the formulas and not the placeholders.
+#
+# Write plain LaTeX in posts: `$p_{Y_0}$`. Do not escape underscores as `\_`,
+# because MathJax would then print a literal underscore.
 
-Jekyll::Hooks.register :documents, :pre_render do |doc|
-  # Only process markdown files
-  next unless doc.extname =~ /\.(md|markdown)$/i
+require 'cgi'
 
-  placeholders = {}
-  counter = 0
+module MathProtect
+  # The first alternative matches code, which is left alone.
+  PATTERN = /
+    (?<code> ^(?<fence>`{3,}|~{3,}).*?^\k<fence> | `[^`\n]+` )
+    | (?<math> \$\$.*?\$\$ | (?<!\$)\$(?!\$)(?:[^\$\\]|\\.)+?\$(?!\$) )
+  /mx.freeze
 
-  content = doc.content
+  def self.protect(content)
+    math = []
+    protected_content = content.gsub(PATTERN) do |match|
+      next match unless $~[:math]
 
-  # Protect display math ($$...$$) first — must come before inline
-  content = content.gsub(/\$\$(.*?)\$\$/m) do |match|
-    key = "MATH_PLACEHOLDER_#{counter}"
-    counter += 1
-    placeholders[key] = match
-    "<!-- #{key} -->"
+      math << match
+      "<!-- MATH_PLACEHOLDER_#{math.size - 1} -->"
+    end
+    [protected_content, math]
   end
 
-  # Protect inline math ($...$)
-  # Match $...$ but not $$ and not escaped \$
-  content = content.gsub(/(?<!\$)\$(?!\$)((?:[^\$\\]|\\.)+?)\$(?!\$)/) do |match|
-    key = "MATH_PLACEHOLDER_#{counter}"
-    counter += 1
-    placeholders[key] = match
-    "<!-- #{key} -->"
+  def self.restore(html, math)
+    # Escape &, < and > so that e.g. `$a<b$` is not read as an HTML tag.
+    html.gsub(/<!-- MATH_PLACEHOLDER_(\d+) -->/) { CGI.escapeHTML(math[$1.to_i]).gsub('&#39;', "'").gsub('&quot;', '"') }
   end
-
-  doc.content = content
-
-  # Store placeholders in data for the post_render hook
-  doc.data['_math_placeholders'] = placeholders
 end
 
-Jekyll::Hooks.register :documents, :post_render do |doc|
-  placeholders = doc.data['_math_placeholders']
-  next unless placeholders && !placeholders.empty?
+Jekyll::Hooks.register :documents, :pre_render do |doc|
+  next unless doc.extname =~ /\.(md|markdown)$/i
 
-  output = doc.output
+  doc.content, doc.data['_math'] = MathProtect.protect(doc.content)
+end
 
-  placeholders.each do |key, original|
-    # Using the block form of gsub prevents Ruby from interpreting backslashes 
-    # in the 'original' string as escape sequences.
-    placeholder = "<!-- #{key} -->"
-    output = output.gsub(placeholder) { original }
-    
-    escaped_placeholder = "&lt;!-- #{key} --&gt;"
-    output = output.gsub(escaped_placeholder) { original }
-  end
-
-  doc.output = output
+Jekyll::Hooks.register :documents, :post_convert do |doc|
+  math = doc.data.delete('_math')
+  doc.content = MathProtect.restore(doc.content, math) if math
 end

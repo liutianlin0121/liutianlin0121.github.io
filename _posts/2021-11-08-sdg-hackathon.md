@@ -1,8 +1,7 @@
 ---
-toc: false
 layout: post
 title: Visualizing Swiss sustainability research
-summary: "Visualizing how Swiss research projects address UN Sustainable Development Goals."
+description: "Visualizing how Swiss research projects address UN Sustainable Development Goals."
 ---
 
 
@@ -12,17 +11,13 @@ The goal of the hackathon is to visualize how research happening in Switzerland 
 
 Below is the visualization that I made (modulo minor post-hackathon adjustments):
 
-<br/><br/>
-![]({{site.baseurl }}/assets/image/sdg_hackathon/sdg_hackathon_TianlinLiu.png){:.glightbox}
-<br/><br/>
+![Alluvial diagram that links Swiss universities to disciplines and to the Sustainable Development Goals]({{site.baseurl }}/assets/image/sdg_hackathon/sdg_hackathon_TianlinLiu.png){:.glightbox width="720" height="430"}
 
 It is an [Alluvial diagram](https://cran.r-project.org/web/packages/ggalluvial/vignettes/ggalluvial.html) that illustrates the number of projects broken down by universities, disciplines, and SDGs. 
 
 To my pleasant surprise, I won the [public award](https://pollunit.com/polls/upfz8m_7clcrdnbzlbppia) and a runner-up jury award.
 
-<br/><br/>
-![]({{site.baseurl }}/assets/image/sdg_hackathon/two_images.png){:width="1200px"}{:.glightbox}
-<br/><br/>
+![The public award and the runner-up jury award]({{site.baseurl }}/assets/image/sdg_hackathon/two_images.png){:.glightbox width="720" height="219" loading="lazy"}
 
 --- 
 The pipeline for producing the figure was standard: I used Python, [RAWGraphs](https://github.com/rawgraphs/rawgraphs-app), and Adobe Illustrator to generate the figure. Based on the [hackathon repository](https://github.com/CorrelAidSwitzerland/sdghackathon) on Github, I used the following code to pre-process the provided datasets `sdg_hackathon_data.zip ` and `supplementary_data.zip `:
@@ -64,9 +59,7 @@ country_data['discipline_name_hierarchy'] = [a.split(';')[0] for a in country_da
 
 The pre-processed data `country_data` is a panda dataframe of the following form:
 
-<br/><br/>
-![]({{site.baseurl }}/assets/image/sdg_hackathon/preprocessed_data.png){:width="1200px"}{:.glightbox}
-<br/><br/>
+![First rows of the pre-processed country_data table]({{site.baseurl }}/assets/image/sdg_hackathon/preprocessed_data.png){:.glightbox width="720" height="267" loading="lazy"}
 
 I then saved the `country_data` into a CSV file and uploaded it to [RAWGraphs](https://github.com/rawgraphs/rawgraphs-app) for a speedy visualization.
 
@@ -78,5 +71,4 @@ And that's it! It took me about a day to generate and polish the figure.
 
 ---
 
-Overall, the Hackathon was a fun experience! I learned a lot about data visualization skills such as how to use Adobe Illustrator to beautify vector graphics. A thank goes to [Yue Kris Wu](https://scholar.google.com/citations?user=H8oHWjoAAAAJ&hl=en), who helped me improve the color palette used in the figure (by pointing out [color-hex](https://www.color-hex.com/) to me).
-
+Overall, the Hackathon was a fun experience! I learned a lot about data visualization skills such as how to use Adobe Illustrator to beautify vector graphics. Thanks go to [Yue Kris Wu](https://scholar.google.com/citations?user=H8oHWjoAAAAJ&hl=en), who helped me improve the color palette used in the figure (by pointing out [color-hex](https://www.color-hex.com/) to me).

@@ -1,9 +1,23 @@
 require 'bibtex'
 
 module Jekyll
+  # The first citation of each key on a page carries the id that the bibliography's
+  # back link points to. Later ones get none, because an id must be unique.
+  module CitationAnchor
+    def anchored(context, key, html)
+      seen = (context.registers[:citation_anchors] ||= {})
+      return "<span>#{html}</span>" if seen[key]
+
+      seen[key] = true
+      %(<span id="citation-#{key}">#{html}</span>)
+    end
+  end
+
   # {% citep key %} — parenthetical citation like \citep
   # Renders: <span id="citation-KEY"><a class="citation" href="#KEY">(Author, Year)</a></span>
   class CitepTag < Liquid::Tag
+    include CitationAnchor
+
     def initialize(tag_name, markup, tokens)
       super
       @key = markup.strip
@@ -12,13 +26,15 @@ module Jekyll
     def render(context)
       # Delegate to jekyll-scholar's {% cite %} for rendering and citation tracking
       cite_output = Liquid::Template.parse("{% cite #{@key} %}").render(context)
-      %(<span id="citation-#{@key}">#{cite_output}</span>)
+      anchored(context, @key, cite_output)
     end
   end
 
   # {% citet key %} — textual citation like \citet
   # Renders: <span id="citation-KEY"><a class="citation" href="#KEY">Author (Year)</a></span>
   class CitetTag < Liquid::Tag
+    include CitationAnchor
+
     def initialize(tag_name, markup, tokens)
       super
       @key = markup.strip
@@ -48,12 +64,11 @@ module Jekyll
         year = "?"
       end
 
-      # Use jekyll-scholar internally for citation tracking (hidden from display)
-      cite_output = Liquid::Template.parse("{% cite #{@key} %}").render(context)
+      # Run jekyll-scholar's own tag so that the key is listed by {% bibliography --cited %}.
+      # Its output is dropped: only the textual form below is shown.
+      Liquid::Template.parse("{% cite #{@key} %}").render(context)
 
-      visible = %(<span id="citation-#{@key}"><a class="citation" href="##{@key}">#{author_text} (#{year})</a></span>)
-      hidden = %(<span hidden>#{cite_output}</span>)
-      visible + hidden
+      anchored(context, @key, %(<a class="citation" href="##{@key}">#{author_text} (#{year})</a>))
     end
 
     private

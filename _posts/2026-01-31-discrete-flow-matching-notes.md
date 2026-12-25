@@ -1,8 +1,7 @@
 ---
-toc: false
 layout: post
 title: Notes on discrete flow matching
-summary: "Expanding on the derivations of discrete flow matching."
+description: "Expanding on the derivations of discrete flow matching."
 ---
 
 I recently read the discrete flow matching {% citep gat2024discrete %} paper and found it very interesting. However, it is technically dense and frequently draws comparisons to continuous flow matching, a topic I’m not familiar with. Below are my reading notes of {% citet gat2024discrete %}. I've expanded on the derivations and technical details to make the concept of discrete flow matching self-contained, without requiring prior knowledge of the continuous framework.
@@ -10,7 +9,7 @@ I recently read the discrete flow matching {% citep gat2024discrete %} paper and
 
 ## Probability path on discrete spaces
 
-Let $\mathcal{V} \coloneqq \{1, \ldots V\}$ be the vocabulary, and let $\mathcal{S} \coloneqq \mathcal{V}^L$ be the set of all possible sequences of length $L$. Let $\{Y_t : t \in [0, 1]\}$ be a continuous-time stochastic process, where each $Y_t$ takes values in the sequence space $S$. We denote the probability mass function (PMF) of the random variable $Y_t$ by $p_{Y_t}(\boldsymbol{y}) \coloneqq \mathbb{P}(Y_t = \boldsymbol{y})$. While the subscript notation $p_{Y_t}$ is heavier than the typical shorthand $p_t$, explicitly tracking random variables is useful, as we will see in coming sections.
+Let $\mathcal{V} \coloneqq \{1, \ldots, V\}$ be the vocabulary, and let $\mathcal{S} \coloneqq \mathcal{V}^L$ be the set of all possible sequences of length $L$. Let $\{Y_t : t \in [0, 1]\}$ be a continuous-time stochastic process, where each $Y_t$ takes values in the sequence space $S$. We denote the probability mass function (PMF) of the random variable $Y_t$ by $p_{Y_t}(\boldsymbol{y}) \coloneqq \mathbb{P}(Y_t = \boldsymbol{y})$. While the subscript notation $p_{Y_t}$ is heavier than the typical shorthand $p_t$, explicitly tracking random variables is useful, as we will see in coming sections.
 
 We assume that $(Y_t)_t$ is a continuous-time Markov chain: for all states $\boldsymbol{y}, \boldsymbol{z} \in S$, all times $0 \le u < s < t$, and any past state $\boldsymbol{w}$:
 
@@ -22,13 +21,13 @@ In generative modeling, we parametrize a **probability path** $p_{Y_t}: S \to [0
 
 ### Probability velocity
 
-To study $\frac{\mathrm{d}}{\mathrm{d}t} p_{Y_t}$, it is convenient to gain intuition with matrix notation. Let $\boldsymbol{p}\_{Y_t} \coloneqq [p\_{Y_t}(\boldsymbol{y})]_{\boldsymbol{y} \in S} \in \mathbb{R}^{1 \times \lvert S \rvert}$ be the row vector of marginal probabilities. One way to describe how $\boldsymbol{p}\_{Y_t}$ evolves over time is through a time-dependent matrix $\boldsymbol{Q}_t \in \mathbb{R}^{\lvert S \rvert \times \lvert S \rvert}$ such that
+To study $\frac{\mathrm{d}}{\mathrm{d}t} p_{Y_t}$, it is convenient to gain intuition with matrix notation. Let $\boldsymbol{p}_{Y_t} \coloneqq [p_{Y_t}(\boldsymbol{y})]_{\boldsymbol{y} \in S} \in \mathbb{R}^{1 \times \lvert S \rvert}$ be the row vector of marginal probabilities. One way to describe how $\boldsymbol{p}_{Y_t}$ evolves over time is through a time-dependent matrix $\boldsymbol{Q}_t \in \mathbb{R}^{\lvert S \rvert \times \lvert S \rvert}$ such that
 
 $$
 \frac{\mathrm{d}}{\mathrm{d}t} \boldsymbol{p}_{Y_t} = \boldsymbol{p}_{Y_t} \boldsymbol{Q}_t.
 $$
 
-The equation above motivates the definition of **velocity function**, defined below. The velocity is a function $q_t: \mathcal{S} \times \mathcal{S} \to \mathbb{R}$ as the entry-wise specification of $\boldsymbol{Q}_t = [q_t(\boldsymbol{y}, \boldsymbol{z})]\_{\boldsymbol{y}, \boldsymbol{z}}$.
+The equation above motivates the definition of **velocity function**, defined below. The velocity is a function $q_t: \mathcal{S} \times \mathcal{S} \to \mathbb{R}$ as the entry-wise specification of $\boldsymbol{Q}_t = [q_t(\boldsymbol{y}, \boldsymbol{z})]_{\boldsymbol{y}, \boldsymbol{z}}$.
 
 {% begin_def label:velocity Velocity %}
 A time-dependent function $q_t: \mathcal{S} \times \mathcal{S} \to \mathbb{R}$ is a <em>velocity function</em> if for all $t$:
@@ -69,7 +68,7 @@ $$
 Since $s$ is the first exit time, $p_s(\boldsymbol{y}) \ge 0$. By definition, $q_s(\boldsymbol{y}, \boldsymbol{z}) \ge 0$ for $\boldsymbol{y} \neq \boldsymbol{z}$. Thus the derivative must be non-negative, a contradiction.
 {% end_proof %}
 
-{% ref mass_conservation %} shows that any velocity function preserves probability mass over time. However, for a *given* path $\{p_{Y_t}\}_t$, it is unclear if the PMFs defined through the master equation are compatible with the given $p\_{Y_t}$ at all time $t$. {% ref generation %} defines such consistency.
+{% ref mass_conservation %} shows that any velocity function preserves probability mass over time. However, for a *given* path $\{p_{Y_t}\}_t$, it is unclear if the PMFs defined through the master equation are compatible with the given $p_{Y_t}$ at all time $t$. {% ref generation %} defines such consistency.
 
 {% begin_def label:generation Generation %}
 A continuous function $q_t: \mathcal{S} \times \mathcal{S} \to \mathbb{R}$ <em>generates</em> the probability path $p_{Y_t}$ if, for all $\boldsymbol{z} \in S$ and $t \in [0, 1]$,
@@ -107,7 +106,7 @@ $$
 ### Factorized, per-token velocity
 
 As we will see in a later section, at each time $t$, we would like to parametrize the mapping
-$\boldsymbol{y} \mapsto [u\_t(\boldsymbol{y}, \boldsymbol{z})]\_{\boldsymbol{z} \in S}$
+$\boldsymbol{y} \mapsto [u_t(\boldsymbol{y}, \boldsymbol{z})]_{\boldsymbol{z} \in S}$
 through a neural network. However, without imposing any constraints on $u_t$, this parametrization is computationally intractable. Indeed, for a given $\boldsymbol{y} \in S$, the matrix $[u_t(\boldsymbol{y}, \boldsymbol{z})]_{\boldsymbol{z} \in S}$ contains $V^L$ entries, scaling exponentially with the sequence length $L$.
 
 To make the modeling of $u_t$ computationally feasible, we assume transitions occur at most one token at a time. We decompose $u_t$ into local velocity functions $u_t^\ell$, where $\ell$ is a token index in a sequence:
@@ -127,8 +126,8 @@ u_t^\ell(\boldsymbol{y}, y^\ell) \coloneqq - \sum_{w \neq y^\ell} u_t^\ell(\bold
 $$
 which follows from the fact that $0 = \sum_{\boldsymbol{z} \in S} u_t(\boldsymbol{y}, \boldsymbol{z}) = u_t^\ell(\boldsymbol{y}, y^\ell) + \sum_{w \neq y^\ell} u_t^\ell(\boldsymbol{y}, w).$
 
-The advantage of the factoring a global $u_t$ to a local velocity $u\_t^\ell$ is that it reduces the complexity from exponential to linear in $L$. For each $\boldsymbol{y}$, the mapping
-$\boldsymbol{y} \mapsto \Big [[u\_t^1(\boldsymbol{y}, z)]\_{z \in \mathcal{V}}, \ldots, [u\_t^L(\boldsymbol{y}, z)]_{z \in \mathcal{V}} \Big],$
+The advantage of factoring a global $u_t$ to a local velocity $u_t^\ell$ is that it reduces the complexity from exponential to linear in $L$. For each $\boldsymbol{y}$, the mapping
+$\boldsymbol{y} \mapsto \Big [[u_t^1(\boldsymbol{y}, z)]_{z \in \mathcal{V}}, \ldots, [u_t^L(\boldsymbol{y}, z)]_{z \in \mathcal{V}} \Big],$
 has only $V \cdot L$ values.
 
 But what is the interpretation of each local velocity $u_t^\ell(\boldsymbol{y}, z)$? In the following, we show that the local velocity $u_t^\ell$ is the per-token instantaneous change of probability.
@@ -164,7 +163,7 @@ which is $u_t^\ell(\boldsymbol{y}, y^\ell)$ by construction.
 
 ## Discrete flow matching
 
-The key intuition behind discrete flow matching <span id="citation-gat2024discrete">{% cite gat2024discrete %}</span> is that, to model $p_{Y_t}$, we use as much information as possible from $p_0$ and $p_1$, which we can draw samples from. Let $\pi(\boldsymbol{y}_0, \boldsymbol{y}_1)$ be a joint distribution over noise sequences and data sequences; we typically assume the noise and the data distribution are independent: $\pi(\boldsymbol{y}\_0, \boldsymbol{y}\_1) = p\_{Y_0}(\boldsymbol{y}\_0) p\_{Y_1}(\boldsymbol{y}\_1)$. We define the marginal probability path $p\_{Y_t}$ by marginalizing over these pairs:
+The key intuition behind discrete flow matching {% citep gat2024discrete %} is that, to model $p_{Y_t}$, we use as much information as possible from $p_0$ and $p_1$, which we can draw samples from. Let $\pi(\boldsymbol{y}_0, \boldsymbol{y}_1)$ be a joint distribution over noise sequences and data sequences; we typically assume the noise and the data distribution are independent: $\pi(\boldsymbol{y}_0, \boldsymbol{y}_1) = p_{Y_0}(\boldsymbol{y}_0) p_{Y_1}(\boldsymbol{y}_1)$. We define the marginal probability path $p_{Y_t}$ by marginalizing over these pairs:
 
 $$
 p_{Y_t}(\boldsymbol{z}) = \sum_{\boldsymbol{y}_0, \boldsymbol{y}_1 \in S} p_{Y_t}(\boldsymbol{z} \mid \boldsymbol{y}_0, \boldsymbol{y}_1) \pi(\boldsymbol{y}_0, \boldsymbol{y}_1),
@@ -172,7 +171,7 @@ $$
 where $p_{Y_t}(\boldsymbol{z} \mid \boldsymbol{y}_0, \boldsymbol{y}_1)$ is a conditional probability path. Furthermore, we impose two assumptions:
 
 * **Boundary constraints:**
-    $p\_{Y_0}(\cdot \mid \boldsymbol{y}_0, \boldsymbol{y}_1) = \mathbb{I}(\boldsymbol{y}_0 = \cdot)$ and $p\_{Y_1}(\cdot \mid \boldsymbol{y}_0, \boldsymbol{y}_1) = \mathbb{I}(\boldsymbol{y}_1=\cdot)$.
+    $p_{Y_0}(\cdot \mid \boldsymbol{y}_0, \boldsymbol{y}_1) = \mathbb{I}(\boldsymbol{y}_0 = \cdot)$ and $p_{Y_1}(\cdot \mid \boldsymbol{y}_0, \boldsymbol{y}_1) = \mathbb{I}(\boldsymbol{y}_1=\cdot)$.
 * **Token independence conditioned on endpoints:**
     $$
     p_{Y_t}(\boldsymbol{z} \mid \boldsymbol{y}_0, \boldsymbol{y}_1) = \prod_{\ell=1}^L p_{Y_t}(z^\ell \mid \boldsymbol{y}_0, \boldsymbol{y}_1).
@@ -317,7 +316,7 @@ $$
 
 The training process utilizes the concept of *simulation-free* training (or flow matching). Instead of simulating a trajectory to find the loss, we sample the probability path directly.
 
-1.  **Sample Data:** Draw a clean sequence $\boldsymbol{y}\_1 \sim p\_{\text{data}}$ and a noise sequence $\boldsymbol{y}\_0 \sim p\_{\text{noise}}$ (e.g., uniform random tokens).
+1.  **Sample Data:** Draw a clean sequence $\boldsymbol{y}_1 \sim p_{\text{data}}$ and a noise sequence $\boldsymbol{y}_0 \sim p_{\text{noise}}$ (e.g., uniform random tokens).
 2.  **Sample Time:** Draw a time step $t \sim \text{Uniform}([0, 1])$.
 3.  **Corrupt (Interpolate):** Construct a noisy sample $\boldsymbol{y}_t$ using the convex conditional path. For every position $\ell$, we sample $Y_t^\ell$ independently:
 
@@ -355,7 +354,7 @@ $$
 
 The following is the sampling procedure. Note that $N_{\mathrm{step}}$ is large enough such that the update probability $\alpha_t \in [0, 1]$ for all $t$.
 
-1.  **Initialize:** Sample an initial noise sequence $\boldsymbol{y}\_0 \sim p\_{Y_0}$ (e.g., uniform random tokens). Define a step size $h = 1/N_{\mathrm{step}}$.
+1.  **Initialize:** Sample an initial noise sequence $\boldsymbol{y}_0 \sim p_{Y_0}$ (e.g., uniform random tokens). Define a step size $h = 1/N_{\mathrm{step}}$.
 2.  **Iterate:** For each step $i = 0, \dots, N_{\mathrm{step}}-1$:
     -  Set time $t = i \cdot h$.
     -  Compute the update probability $\alpha_t \coloneqq h \cdot \frac{\dot{\sigma}_t}{1 - \sigma_t} \in \mathbb{R}$.
@@ -369,7 +368,7 @@ The following is the sampling procedure. Note that $N_{\mathrm{step}}$ is large 
         y_t^\ell & \text{if } b^\ell = 0 \text{ (keep)} 
         \end{cases}
         $$
-    -  Set $\boldsymbol{y}\_{t+h} \leftarrow (y_{t+h}^1, \dots, y\_{t+h}^L)$.
+    -  Set $\boldsymbol{y}_{t+h} \leftarrow (y_{t+h}^1, \dots, y_{t+h}^L)$.
 3.  **Return:** The final sequence $\boldsymbol{y}_1$.
 
 ## References

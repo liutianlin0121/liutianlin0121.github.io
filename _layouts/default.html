@@ -5,9 +5,9 @@
   {% include meta.html %}
   {%- if jekyll.environment == 'production' and site.google_analytics -%}
   {%- include google-analytics.html -%}
-  {%- endif -%}
-  <title>{% if page.title %}{{ page.title }} – {% endif %}{{ site.title }}</title>
+  {%- endif %}
 
+  <!-- Apply a saved light/dark choice before the first paint -->
   <script>
     (function() {
       const savedTheme = localStorage.getItem('theme');
@@ -17,126 +17,68 @@
     })();
   </script>
 
-  <link rel="stylesheet" type="text/css" href="{{ site.baseurl }}/style.css" />
-  <link rel="stylesheet" type="text/css" href="https://unpkg.com/ress/dist/ress.min.css" />
+  <!-- The reset and icon fonts come first, so that style.css can override them -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ress@6.0.0/dist/ress.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.1/css/academicons.min.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
-  <!-- Minimal favicon setup -->
-  <link rel="icon" type="image/x-icon" href="/assets/image/favicon.ico">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/image/favicon-180x180.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/assets/image/favicon-192x192.png">
-  <meta name="msapplication-config" content="/assets/image/browserconfig.xml">
-  <meta name="theme-color" content="#ffffff">
-  {% if page.player %}
-  <link rel="stylesheet" href="https://cdn.plyr.io/3.6.5/plyr.css" media="print" onload="this.media='all'" />
-  {% endif %}
-  {% if page.lightbox %}
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" media="print" onload="this.media='all'" />
-  {% endif %}
+  {%- if content contains "glightbox" %}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.1/dist/css/glightbox.min.css">
+  {%- endif %}
+  <link rel="stylesheet" href="{{ "/style.css" | relative_url }}">
 
+  <link rel="icon" type="image/x-icon" sizes="48x48" href="{{ "/assets/image/favicon.ico" | relative_url }}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ "/assets/image/favicon-32x32.png" | relative_url }}">
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ "/assets/image/android-chrome-192x192.png" | relative_url }}">
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ "/assets/image/apple-touch-icon.png" | relative_url }}">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d1117">
 </head>
 
 <body>
   <div class="wrapper-masthead">
     <div class="container">
-      <header class="masthead clearfix">
-        <!-- 
-          <a href="{{ site.baseurl }}/" class="site-avatar"><img src="{{ site.avatar }}" width="70" height="70" /></a>
-        -->
-        <!-- 
-          <div class="site-info">
-            <h1 class="site-name"><a href="{{ site.baseurl }}/">{{ site.title }}</a></h1>
-            <p class="site-description">{{ site.description }}</p>
-          </div>
-        -->
-        <nav class="nav-menu">
+      <header class="masthead">
+        <nav class="nav-menu" aria-label="Main">
           {% include navigation.html %}
         </nav>
       </header>
     </div>
   </div>
 
-  <div id="main" role="main" class="container">
+  <main id="main" class="container">
     {{ content }}
-  </div>
+  </main>
 
   <div class="wrapper-footer">
     <div class="container">
-      <footer class="footer">
-        {%- if site.footer_links -%}
-        <div class="social-icons">
-          {%- for footer_link in site.footer_links -%}
-          {%- if footer_link.url contains "://" -%}
-          {%- assign url = footer_link.url -%}
-          {%- else -%}
-          {%- assign url = footer_link.url | relative_url -%}
-          {%- endif -%}
-          <a class="social-icon" href="{{ url }}"><i class="{{ footer_link.icon | default: 'fa fa-link' }} fa-2x"
-              title="{{ footer_link.title }}"></i></a>
-          {%- endfor -%}
-        </div>
-        {%- endif -%}
-      </footer>
+      <footer class="footer"></footer>
     </div>
   </div>
 
-  <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">🌓</button>
+  <button type="button" class="theme-toggle" id="theme-toggle" title="Toggle dark mode" aria-label="Toggle dark mode">🌓</button>
 
-  {% if page.player %}
-  <script defer src="https://cdn.plyr.io/3.6.5/plyr.js"></script>
   <script>
-    const player = new Plyr("#player", { noCookie: true, rel: 0, showinfo: 0, iv_load_policy: 3, modestbranding: 1, playsinline: 1, enablejsapi: 1, autoplay: 0, focused: true, global: false });
-    window.player = player;
-  </script>
-  {% endif %}
-
-  {% if page.lightbox %}
-  <script src="https://cdn.jsdelivr.net/gh/mcstudios/glightbox/dist/js/glightbox.min.js"></script>
-  <script type="text/javascript">
-    const lightbox = GLightbox({
-      touchNavigation: true,
-      loop: true,
-      autoplayVideos: true
+    document.getElementById('theme-toggle').addEventListener('click', function() {
+      const currentTheme = document.documentElement.getAttribute('data-theme');
+      const isDark = currentTheme === 'dark' || (!currentTheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      const nextTheme = isDark ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', nextTheme);
+      localStorage.setItem('theme', nextTheme);
     });
   </script>
-  {% endif %}
 
-  <script defer src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
-  <script>mermaid.initialize({ startOnLoad: true });</script>
+  {%- if content contains "glightbox" %}
 
-  <!-- MathJax v3 with AMS equation numbering, mathtools (\coloneqq), and custom macros -->
+  <!-- Click-to-zoom images: loaded only on pages with a "glightbox" class -->
+  <script src="https://cdn.jsdelivr.net/npm/glightbox@3.3.1/dist/js/glightbox.min.js"></script>
   <script>
-    MathJax = {
-      loader: { load: ['[tex]/mathtools'] },
-      tex: {
-        packages: { '[+]': ['mathtools'] },
-        inlineMath: [['$', '$'], ['\\(', '\\)']],
-        displayMath: [['$$', '$$'], ['\\[', '\\]']],
-        tags: 'ams',
-        macros: {
-          coloneqq: ':=',
-          EE: '\\mathbb{E}',
-          LSE: '\\operatorname{LSE}',
-          Acal: '\\mathcal{A}'
-        }
-      }
-    };
+    GLightbox({ touchNavigation: true, loop: true });
   </script>
-  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+  {%- endif %}
 
-  <script>
-    const themeToggleBtn = document.getElementById('theme-toggle');
-    if (themeToggleBtn) {
-      themeToggleBtn.addEventListener('click', function() {
-        const currentTheme = document.documentElement.getAttribute('data-theme');
-        const isDark = currentTheme === 'dark' || (!currentTheme && window.matchMedia('(prefers-color-scheme: dark)').matches);
-        const nextTheme = isDark ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', nextTheme);
-        localStorage.setItem('theme', nextTheme);
-      });
-    }
-  </script>
-
+  {%- if content contains "$" %}
+  {% include mathjax.html %}
+  {%- endif %}
 </body>
 
 </html>

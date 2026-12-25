@@ -1,14 +1,14 @@
-<div class="post-nav">
-  <p>
-    {% if page.previous.url %}
-    <span class="post-nav-label">{{ 'Previous' }}</span><br>
-    <a href="{{page.previous.url}}">&#9194;&nbsp;{{page.previous.title}}</a>
-    {% endif %}
+<nav class="post-nav" aria-label="Previous and next post">
+  {%- if page.previous %}
+  <p class="post-nav-previous">
+    <span class="section-label">Previous</span><br>
+    <a href="{{ page.previous.url | relative_url }}"><span aria-hidden="true">&#9194;&nbsp;</span>{{ page.previous.title }}</a>
   </p>
-  <p>
-    {% if page.next.url %}
-    <span class="post-nav-label">{{ 'Next' }}</span><br>
-    <a href="{{page.next.url}}">{{page.next.title}}&nbsp;&#9193;</a>
-    {% endif %}
+  {%- endif %}
+  {%- if page.next %}
+  <p class="post-nav-next">
+    <span class="section-label">Next</span><br>
+    <a href="{{ page.next.url | relative_url }}">{{ page.next.title }}<span aria-hidden="true">&nbsp;&#9193;</span></a>
   </p>
-</div>
+  {%- endif %}
+</nav>

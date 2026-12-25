@@ -22,13 +22,14 @@
 # of the markup. The rest is the title.
 
 module Jekyll
-  ENV_STYLES = {
-    'def'       => { name: 'Definition',  bg: '#e9f7ef', border: '#28a745' },
-    'prop'      => { name: 'Proposition', bg: '#f0f7ff', border: '#007bff' },
-    'remark'    => { name: 'Remark',      bg: '#fff8e1', border: '#ffc107' },
-    'theorem'   => { name: 'Theorem',     bg: '#f3e5f5', border: '#9c27b0' },
-    'lemma'     => { name: 'Lemma',       bg: '#e8eaf6', border: '#3f51b5' },
-    'corollary' => { name: 'Corollary',   bg: '#e0f2f1', border: '#009688' },
+  # The colours live in _sass/_theorems.scss (class theorem-env--TYPE).
+  ENV_NAMES = {
+    'def'       => 'Definition',
+    'prop'      => 'Proposition',
+    'remark'    => 'Remark',
+    'theorem'   => 'Theorem',
+    'lemma'     => 'Lemma',
+    'corollary' => 'Corollary',
   }.freeze
 
   # ── Pre-render hook: scan for all labels and assign numbers ─────
@@ -42,14 +43,14 @@ module Jekyll
     labels = {}
 
     doc.content.scan(/\{%[-\s]*begin_(\w+)\s+(.*?)[-\s]*%\}/) do |env_type, markup|
-      style = ENV_STYLES[env_type]
-      next unless style  # skip proof, etc.
+      name = ENV_NAMES[env_type]
+      next unless name  # skip proof, etc.
 
       counter += 1
 
       if markup =~ /\Alabel:(\S+)/
         label = $1
-        labels[label] = { number: counter, name: style[:name] }
+        labels[label] = { number: counter, name: name }
       end
     end
 
@@ -78,12 +79,11 @@ module Jekyll
         context.registers[:env_labels] ||= {}
         context.registers[:env_labels][label] = {
           number: num,
-          name: ENV_STYLES[@env_type][:name]
+          name: ENV_NAMES[@env_type]
         }
       end
 
-      style = ENV_STYLES[@env_type]
-      env_name = style[:name]
+      env_name = ENV_NAMES[@env_type]
 
       header = if title && !title.empty?
                  "<strong>#{env_name} #{num} (#{title}).</strong>"
@@ -93,7 +93,7 @@ module Jekyll
 
       anchor_id = label ? "env-#{label}" : "env-#{num}"
 
-      "<div id=\"#{anchor_id}\" style=\"background-color: #{style[:bg]}; border-left: 5px solid #{style[:border]}; padding: 15px; margin: 20px 0; overflow-x: auto; width: 100%; box-sizing: border-box;\">" +
+      "<div id=\"#{anchor_id}\" class=\"theorem-env theorem-env--#{@env_type}\">" +
         "\n#{header} <br>\n"
     end
 
@@ -122,14 +122,14 @@ module Jekyll
     end
 
     def render(context)
-      '<div style="background-color: #f8f9fa; border-left: 4px solid #6c757d; padding: 15px; margin: 20px 0; overflow-x: auto; width: 100%; box-sizing: border-box;">' +
+      '<div class="theorem-env theorem-env--proof">' +
         "\n<em>#{@title}.</em> "
     end
   end
 
   class EndProofTag < Liquid::Tag
     def render(context)
-      "\n" + '<p style="text-align: right; margin-bottom: 0;">&#9633;</p>' + "\n</div>\n"
+      "\n" + '<p class="qed">&#9633;</p>' + "\n</div>\n"
     end
   end
 
@@ -158,14 +158,14 @@ module Jekyll
       if info
         "<a href=\"#env-#{@label}\">#{info[:name]}&nbsp;#{info[:number]}</a>"
       else
-        "<span style=\"color:red;font-weight:bold;\">[?? #{@label}]</span>"
+        "<span class=\"broken-ref\">[?? #{@label}]</span>"
       end
     end
   end
 end
 
 # Register begin/end tags for all numbered environments
-Jekyll::ENV_STYLES.each_key do |env|
+Jekyll::ENV_NAMES.each_key do |env|
   Liquid::Template.register_tag("begin_#{env}", Jekyll::BeginEnvTag)
   Liquid::Template.register_tag("end_#{env}",   Jekyll::EndEnvTag)
 end

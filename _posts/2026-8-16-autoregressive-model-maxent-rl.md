@@ -1,13 +1,12 @@
 ---
-toc: false
 layout: post
 title: Language models as Maximum-Entropy Policies
-summary: "A summary of the connection between autoregressive language models and maximum-entropy reinforcement learning."
+description: "A summary of the connection between autoregressive language models and maximum-entropy reinforcement learning."
 ---
 
 My collaborators and I published a paper on the connection between autoregressive models and energy-based models {% citep blondel2026autoregressive %}. Among other interesting findings, we formulate autoregressive language models through the Maximum-Entropy Reinforcement Learning (MaxEnt RL) framework, which is quite neat. Below is a succinct summary of this formulation.
 
-**Language models as MDPs.** We treat a language model as a MDP with the state space as the token histories and the action space as the vocabulary. The transition dynamics are deterministic: given a state $s_t$ and action $a_t$, the next state is the concatenation 
+**Language models as MDPs.** We treat a language model as an MDP with the state space as the token histories and the action space as the vocabulary. The transition dynamics are deterministic: given a state $s_t$ and action $a_t$, the next state is the concatenation 
 $$
 s_{t+1} = s_t \oplus a_t.
 $$

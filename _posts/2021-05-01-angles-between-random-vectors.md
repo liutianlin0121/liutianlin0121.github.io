@@ -1,8 +1,7 @@
 ---
-toc: false
 layout: post
 title: The expected angle between two isotropic random vectors
-summary: "Correcting a textbook typo to show that independent isotropic random vectors have an expected angle of π/2 in both 2D and high dimensions."
+description: "Correcting a textbook typo to show that independent isotropic random vectors have an expected angle of π/2 in both 2D and high dimensions."
 ---
 
 In Section 3.2 of {% citet vershynin2018high %}, it was mentioned in the caption to Figure 3.4 that
@@ -76,16 +75,16 @@ plt.grid()
 ```
 As we see in the resulting figure below, the averaged angle indeed concentrates around $\pi/2$ and not $\pi/4$.
 
-![]({{site.baseurl }}/assets/image/average_angle_dim2.png){:width="700px"}{:.glightbox}
+![Average angle against the number of sampled pairs in dimension 2. It settles at π/2.]({{site.baseurl }}/assets/image/average_angle_dim2.png){:.glightbox width="700" height="433" loading="lazy"}
 
 Via a slight modification of the above program, we can compute the angles when the Gaussian vectors are high-dimensional; in the figure below, we set the dimension to be 10.
 
-![]({{site.baseurl }}/assets/image/average_angle_dim10.png){:width="700px"}{:.glightbox}
+![Average angle against the number of sampled pairs in dimension 10. It settles at π/2.]({{site.baseurl }}/assets/image/average_angle_dim10.png){:.glightbox width="700" height="433" loading="lazy"}
 
 
 ## Analytical computation
 
-It is not difficult to prove thefact that two independent isotropic random vectors in a two-dimensional plane have expected angle $\pi/2.$ To show this, let $X$ and $Y$ be two such random vectors. We aim to show 
+It is not difficult to prove the fact that two independent isotropic random vectors in a two-dimensional plane have expected angle $\pi/2.$ To show this, let $X$ and $Y$ be two such random vectors. We aim to show 
 
 $$
 \begin{equation}
@@ -104,20 +103,6 @@ $$
 $$
 
 Note that the random variable $\mathbb{E}  \big ( \mathrm{angle}(X, Y) \mid Y \big  )$ is a constant random variable: For any fixed realization of $Y$, the conditional expectation of $\mathrm{angle}(X, Y) $ is simply $\pi/2$ since $X$ has uniformly distributed directions.  For this reason, we have $\mathbb{E} \big ( \mathrm{angle}(X, Y) \big )  = \pi/2,$ which is what we claimed.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 ## References
 

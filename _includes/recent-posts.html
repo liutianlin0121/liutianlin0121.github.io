@@ -1,0 +1,8 @@
+{% comment %} The three latest posts, without the current one {% endcomment %}
+{%- assign other_posts = site.posts | where_exp: "post", "post.url != page.url" -%}
+<div class="recent-posts">
+  <span class="section-label">Recent Posts:</span>
+  {%- for post in other_posts limit: 3 %}
+  <div><a href="{{ post.url | relative_url }}">{{ post.title }}</a></div>
+  {%- endfor %}
+</div>

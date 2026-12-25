@@ -1,7 +1,3 @@
-#
-# This file contains configuration flags to customize your site
-#
-
 # Site locale
 lang: "en"
 
@@ -14,9 +10,6 @@ description: "Personal website and research blog of Tianlin Liu."
 # Author details
 author:
   name: "Tianlin Liu"
-  avatar: "/assets/image/tianlin-liu-profile.JPG"
-  twitter: "tianlinliu0121"
-  github: "liutianlin0121"
 
 # Twitter card username
 twitter:
@@ -27,46 +20,21 @@ avatar: "/assets/image/tianlin-liu-profile.JPG"
 
 # Google Analytics
 google_analytics: G-3JFQ857PZV
-# Your website URL (e.g. https://forever-jekyll.github.io or https://forever-jekyll.com)
-# Used for Sitemap.xml and your RSS feed
-url: https://liutianlin0121.github.io
 
-# If you're hosting your site at a Project repository on GitHub pages
-# (http://yourusername.github.io/repository-name)
-# and NOT your User repository (http://yourusername.github.io)
-# then add in the baseurl here, like this: "/repository-name"
+# Public address of the site, used for the sitemap, RSS feed, canonical links and redirects
+url: https://tianlinliu.com
 baseurl: ""
 
 # Navigation menu
 navigation_links:
   - title: about
-    url: /about
+    url: /
 
   - title: publication
     url: /publications
 
   - title: blog
     url: /blog
-
-  # - title: cv
-    # url: /cv
-
-  # - title: search
-  #   url: /search
-
-# Footer icons
-footer_links:
-
-  # - title: Twitter
-  #   url: https://twitter.com/jekyllrb
-  #   icon: fa fa-twitter-square
-
-  # - title: GitHub
-  #   url: https://github.com/forever-jekyll
-  #   icon: fa fa-github-square
-
-# Enter your copyright text if you wish to override the default one.
-#copyright: "This site is made with <3 by *me, myself, and I*."
 
 # Time zone
 timezone: Europe/Zurich
@@ -76,43 +44,25 @@ future: true
 # Excerpt separator
 excerpt_separator: <!--more-->
 
-#
-# !! You don't need to change any of the configuration flags below !!
-#
-
 permalink: pretty
 
-# Jekyll 3 now only supports Kramdown for Markdown
 kramdown:
   # Use GitHub flavored markdown, including triple backtick fenced code blocks
   input: GFM
-  # Jekyll 3 and GitHub Pages now support rouge for syntax highlighting
   syntax_highlighter: rouge
   syntax_highlighter_opts:
-    # Use existing pygments syntax highlighting css
     css_class: 'highlight'
 
-# Pagination
-paginate: 5
-paginate_path: "/page/:num/"
-
-# Set the Sass partials directory, as we're using @imports
 sass:
   sass_dir: _sass
-  style: :expanded # You might prefer to minify using :compressed
+  style: compressed
+  sourcemap: development
 
-# Use the following plug-ins
 plugins:
-  - jekyll-sitemap # Create a sitemap using the official Jekyll sitemap gem
-  - jekyll-feed # Create an Atom feed using the official Jekyll feed gem
-  - jekyll-gist
-  - jekyll-paginate
-  - jekyll-seo-tag
-  - jemoji
-  - webrick
-  - jekyll-github-metadata
-  - jekyll-redirect-from
-  - jekyll-scholar
+  - jekyll-sitemap # sitemap.xml
+  - jekyll-feed # RSS feed (feed.xml)
+  - jekyll-redirect-from # redirect_from / redirect_to in front matter
+  - jekyll-scholar # citations and bibliographies
 
 # Exclude these files from your production _site
 exclude:
@@ -121,7 +71,7 @@ exclude:
   - LICENSE
   - README.md
   - CNAME
-  - vendor/ 
+  - vendor/
 
 # Scholar (bibliography / citations)
 scholar:

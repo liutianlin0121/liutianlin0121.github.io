@@ -1,32 +1,21 @@
 ---
 layout: page
-title: 
-permalink: /about
+permalink: /
+redirect_from:
+  - /about
 ---
 
-<div style="text-align: center;">
-  <img src="assets/image/tianlin-liu-profile.JPG" alt="Tianlin Liu" width="180" style="max-width: 50%; height: auto; border-radius: 50%;">
-  <div>Tianlin Liu</div>
-  <!-- <div style="margin-bottom: 12px;"> Research scientist, Google DeepMind </div>  -->
-  <!-- Icons Row with adjusted size and margin -->
-  <a href="https://scholar.google.de/citations?user=1bbQjM4AAAAJ&hl=en" target="_blank">
-    <i class="fa-brands fa-google-scholar" style="font-size: 25px; margin: 0 3px;"></i>
-  </a>
-  <a href="files/Tianlin_Liu_CV.pdf" target="_blank">
-    <i class="ai ai-cv" style="font-size: 24px; margin: 0 3px;"></i>
-  </a>
-  <a href="http://github.com/liutianlin0121" target="_blank">
-    <i class="fab fa-github" style="font-size: 24px; margin: 0 3px;"></i>
-  </a>
-  <a href="https://twitter.com/tianlinliu0121" target="_blank">
-    <i class="fa-brands fa-x-twitter" style="font-size: 24px; margin: 0 3px;"></i>
-  </a>
-  <a href="https://www.linkedin.com/in/tianlinliu0121/" target="_blank">
-    <i class="fab fa-linkedin-in" style="font-size: 24px; margin: 0 3px;"></i>
-  </a>
-  <!-- More icons as needed -->
+<div class="profile">
+  <img src="/assets/image/tianlin-liu-profile.JPG" alt="Portrait of Tianlin Liu" width="180" height="180">
+  <h1 class="profile-name">Tianlin Liu</h1>
+  <div class="profile-links">
+    <a href="https://scholar.google.de/citations?user=1bbQjM4AAAAJ&amp;hl=en" target="_blank" rel="noopener" title="Google Scholar" aria-label="Google Scholar"><i class="fa-brands fa-google-scholar" aria-hidden="true"></i></a>
+    <a href="/files/Tianlin_Liu_CV.pdf" target="_blank" rel="noopener" title="CV (PDF)" aria-label="CV (PDF)"><i class="ai ai-cv" aria-hidden="true"></i></a>
+    <a href="https://github.com/liutianlin0121" target="_blank" rel="noopener" title="GitHub" aria-label="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+    <a href="https://twitter.com/tianlinliu0121" target="_blank" rel="noopener" title="X (Twitter)" aria-label="X (Twitter)"><i class="fa-brands fa-x-twitter" aria-hidden="true"></i></a>
+    <a href="https://www.linkedin.com/in/tianlinliu0121/" target="_blank" rel="noopener" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
+  </div>
 </div>
-
 
 Hi there! I’m Tianlin. 
 
@@ -51,18 +40,21 @@ I’m a research scientist at Google DeepMind. I obtained my PhD with [Prof. Iva
 
 * **May  2022**: Our [paper](https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=9775596) on multiscale convolutional dictionary learning was accepted by the IEEE Transactions on Computational Imaging.
 
-* **Jan 2022**: Our [paper](https://openreview.net/forum?id=JGO8CvG5S9)  on universal approximation under constraints was by ICLR 2022 and selected for a spotlight presentation.
+* **Jan 2022**: Our [paper](https://openreview.net/forum?id=JGO8CvG5S9)  on universal approximation under constraints was accepted by ICLR 2022 and selected for a spotlight presentation.
 
 * **June  2020**: Our [paper](https://arxiv.org/abs/2006.08228) on training sparse neural networks was accepted by ICML 2020.
 
 * **Nov  2019**: Our [paper](https://arxiv.org/abs/1911.10524) on word vector denoising was accepted by AAAI 2020.
 
-<!--* **August 2019**: My [master's thesis](/files/MSc_thesis_TianlinLiu.pdf) has been awarded a Deans Prize for outstanding thesis by Jacobs University Bremen.
--->
+{% comment %}
+* **August 2019**: My [master's thesis](/files/MSc_thesis_TianlinLiu.pdf) has been awarded a Deans Prize for outstanding thesis by Jacobs University Bremen.
+{% endcomment %}
 
 * **March 2019**: Our [paper](https://www.ai.rug.nl/minds/uploads/3158_Heetal19.pdf) on training spiking neural networks for neuromorphic hardware won a best paper finalist award at IEEE NER-2019.
 
-<!--
+{% comment %}
+Older news. This block is not published.
+
 * **March 2019**: I attended IEEE NER-2019.
 
 * **March 2019**: I attended IK-2019
@@ -97,4 +89,4 @@ March 2018: I attended IK-2018, Moehnesee, Germany.
 * **November 2017**: Our paper on Predicting Engagement Breakdown in HRI has been accepted to the AAAI-2018 workshop on Affective Content Analysis.
 
 * **September 2017**: I attended the 2nd Young Researchers Event and the Codejam of the Human Brain Project (HBP) in Geneva and Lausanne, Switzerland. 
--->
+{% endcomment %}

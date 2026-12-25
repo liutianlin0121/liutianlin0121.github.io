@@ -1,40 +1,46 @@
-@charset "utf-8";
-
-//
-// VARIABLES & DESIGN TOKENS
-//
-
+// Colours. Use these variables everywhere, so that both themes stay readable.
 :root {
-  --bg-color: #FFFFFF;
+  color-scheme: light;
+  --bg-color: #ffffff;
   --text-color: #333333;
   --text-muted: #666666;
   --heading-color: #222222;
-  --border-color: #EEEEEE;
-  --card-bg: #FFFFFF;
-  --card-border: #EEEEEE;
+  --border-color: #eeeeee;
+  --card-bg: #ffffff;
   --code-bg: #fdf6e3;
   --code-border: #dddddd;
   --code-text: #586e75;
-  --link-color: #4183C4;
+  --code-comment: #93a1a1;
+  --link-color: #4183c4;
   --link-hover: #1e5799;
-  --footer-bg: #EEEEEE;
-  --footer-border: #DDDDDD;
-  --toggle-bg: #FFFFFF;
-  --toggle-border: #DDDDDD;
+  --footer-bg: #eeeeee;
+  --footer-border: #dddddd;
+  --toggle-bg: #ffffff;
+  --toggle-border: #dddddd;
   --toggle-shadow: rgba(0, 0, 0, 0.1);
+
+  // Theorem-style boxes (_plugins/latex_envs.rb)
+  --def-bg: #e9f7ef;
+  --prop-bg: #f0f7ff;
+  --remark-bg: #fff8e1;
+  --theorem-bg: #f3e5f5;
+  --lemma-bg: #e8eaf6;
+  --corollary-bg: #e0f2f1;
+  --proof-bg: #f8f9fa;
 }
 
-[data-theme="dark"] {
+@mixin dark-colors {
+  color-scheme: dark;
   --bg-color: #0d1117;
   --text-color: #c9d1d9;
   --text-muted: #8b949e;
   --heading-color: #f0f6fc;
   --border-color: #21262d;
   --card-bg: #161b22;
-  --card-border: #30363d;
   --code-bg: #161b22;
   --code-border: #30363d;
-  --code-text: #e6edf3;
+  --code-text: #c9d1d9;
+  --code-comment: #8b949e;
   --link-color: #58a6ff;
   --link-hover: #79c0ff;
   --footer-bg: #161b22;
@@ -42,59 +48,34 @@
   --toggle-bg: #21262d;
   --toggle-border: #30363d;
   --toggle-shadow: rgba(0, 0, 0, 0.3);
+  --def-bg: rgba(40, 167, 69, 0.15);
+  --prop-bg: rgba(0, 123, 255, 0.15);
+  --remark-bg: rgba(255, 193, 7, 0.12);
+  --theorem-bg: rgba(156, 39, 176, 0.2);
+  --lemma-bg: rgba(63, 81, 181, 0.22);
+  --corollary-bg: rgba(0, 150, 136, 0.17);
+  --proof-bg: rgba(139, 148, 158, 0.1);
 }
 
+// Dark when the reader picked it with the button...
+[data-theme="dark"] {
+  @include dark-colors;
+}
+
+// ...or when their device is dark and they did not pick light.
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg-color: #0d1117;
-    --text-color: #c9d1d9;
-    --text-muted: #8b949e;
-    --heading-color: #f0f6fc;
-    --border-color: #21262d;
-    --card-bg: #161b22;
-    --card-border: #30363d;
-    --code-bg: #161b22;
-    --code-border: #30363d;
-    --code-text: #e6edf3;
-    --link-color: #58a6ff;
-    --link-hover: #79c0ff;
-    --footer-bg: #161b22;
-    --footer-border: #21262d;
-    --toggle-bg: #21262d;
-    --toggle-border: #30363d;
-    --toggle-shadow: rgba(0, 0, 0, 0.3);
+    @include dark-colors;
   }
 }
-
-// Colors
-$white: #FFFFFF;
-$black: #000000;
-$gray: #666666;
-$lightGray: #EEEEEE;
-$paleGray: #DDDDDD;
-$darkGray: #333333;
-$darkerGray: #222222;
-$blue: #4183C4;
-$purple: #4141C4;
-$mahogany: #BD2C00;
-
-// Pagination colors
-$pagination-color: $darkGray;
-$pagination-hover-color: $blue;
-$pagination-active-bg: $blue;
-$pagination-active-color: $white;
-$pagination-separator-color: $paleGray;
 
 // Font stacks
 $sans-font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Roboto, "Droid Sans", Arimo, "Helvetica Neue", Helvetica, "Liberation Sans", Arial, Ubuntu, "DejaVu Sans", "Segoe UI Symbol", "Segoe UI Emoji", "Apple Color Emoji", sans-serif;
 $code-font-family: ui-monospace, "Cascadia Mono", "Segoe UI Mono", Consolas, Menlo, Monaco, "Noto Sans Mono", "Noto Mono", "Roboto Mono", "Droid Sans Mono", Cousine, Inconsolata, "Liberation Mono", "Ubuntu Mono", "DejaVu Sans Mono", "Courier New", monospace;
 
-// Mobile breakpoints
+// Mobile breakpoint
 @mixin mobile {
   @media screen and (max-width: 640px) {
     @content;
   }
 }
-
-// Transitions
-$time: 250ms;

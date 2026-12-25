@@ -10,19 +10,7 @@ layout: default
   </div>
 
   <div class="date">
-    <i class="fa fa-calendar fa-fw" aria-hidden="true"></i>&nbsp;Date:<span style="color: #333333; font-weight: normal;">&nbsp;{{ page.date | date: "%B %-d, %Y" }}</span>
-  </div>
-
-  <div class="post-categories">
-    <i class="fa fa-tags fa-fw" aria-hidden="true"></i>&nbsp;Tags:&nbsp;
-      {% if post %}
-      {% assign categories = post.categories %}
-      {% else %}
-      {% assign categories = page.categories %}
-      {% endif %}
-      {% for category in categories %}
-      <a class="categories-button" href="{{site.baseurl}}/categories/#{{category|slugize}}">{{category}}</a>
-      {% endfor %}
+    <i class="fa fa-calendar fa-fw" aria-hidden="true"></i>&nbsp;Date:&nbsp;<time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %-d, %Y" }}</time>
   </div>
 
   <div class="share-post">
@@ -30,12 +18,7 @@ layout: default
     {% include share-buttons.html %}
   </div>
 
-  <div class="related-posts">
-    {% include related-posts.html %}
-  </div>
+  {% include recent-posts.html %}
 
-  <div class="post-nav">
-    {% include post-nav.html %}
-  </div>
-
+  {% include post-nav.html %}
 </article>

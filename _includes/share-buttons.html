@@ -1,23 +1,23 @@
-<!-- Sharingbutton X (formerly Twitter) -->
-<a class="resp-sharing-button__link" href="https://x.com/intent/tweet/?text={{ page.title }}&amp;url={{ site.url }}{{ site.baseurl }}{{ page.url }}" title="Share on X" target="_blank" rel="noopener" aria-label="">
-  <div class="resp-sharing-button resp-sharing-button--twitter resp-sharing-button--small"><div aria-hidden="true" class="resp-sharing-button__icon resp-sharing-button__icon--solid">
+{%- assign share_url = page.url | absolute_url -%}
+{%- assign share_url_encoded = share_url | url_encode -%}
+{%- assign share_title = page.title | strip -%}
+<!-- X (formerly Twitter) -->
+<a class="resp-sharing-button__link" href="https://x.com/intent/tweet?text={{ share_title | url_encode }}&amp;url={{ share_url_encoded }}" title="Share on X" aria-label="Share on X" target="_blank" rel="noopener">
+  <span class="resp-sharing-button resp-sharing-button--twitter" aria-hidden="true">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-    </div>
-  </div>
+  </span>
 </a>
 
-<!-- Sharingbutton LinkedIn -->
-<a class="resp-sharing-button__link" href="https://www.linkedin.com/shareArticle?mini=true&amp;url={{ site.url }}{{ site.baseurl }}{{ page.url }}&amp;title={{ page.title }}&amp;summary={{ page.title }}&amp;source={{ site.url }}{{ site.baseurl }}{{ page.url }}" title="Share on LinkedIn" target="_blank" rel="noopener" aria-label="">
-  <div class="resp-sharing-button resp-sharing-button--linkedin resp-sharing-button--small"><div aria-hidden="true" class="resp-sharing-button__icon resp-sharing-button__icon--solid">
+<!-- LinkedIn -->
+<a class="resp-sharing-button__link" href="https://www.linkedin.com/sharing/share-offsite/?url={{ share_url_encoded }}" title="Share on LinkedIn" aria-label="Share on LinkedIn" target="_blank" rel="noopener">
+  <span class="resp-sharing-button resp-sharing-button--linkedin" aria-hidden="true">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M6.5 21.5h-5v-13h5v13zM4 6.5C2.5 6.5 1.5 5.3 1.5 4s1-2.4 2.5-2.4c1.6 0 2.5 1 2.6 2.5 0 1.4-1 2.5-2.6 2.5zm11.5 6c-1 0-2 1-2 2v7h-5v-13h5V10s1.6-1.5 4-1.5c3 0 5 2.2 5 6.3v6.7h-5v-7c0-1-1-2-2-2z"/></svg>
-    </div>
-  </div>
+  </span>
 </a>
 
-<!-- Sharingbutton E-Mail -->
-<a class="resp-sharing-button__link" href="mailto:?subject={{ page.title }}&body=You can read more at this site%2C%0A{{ site.url }}{{ site.baseurl }}{{ page.url }}" title="Share via E-Mail" target="_self" rel="noopener" aria-label="">
-  <div class="resp-sharing-button resp-sharing-button--email resp-sharing-button--small"><div aria-hidden="true" class="resp-sharing-button__icon resp-sharing-button__icon--solid">
+<!-- Email -->
+<a class="resp-sharing-button__link" href="mailto:?subject={{ share_title | url_encode | replace: "+", "%20" }}&amp;body=You%20can%20read%20more%20at%20this%20site%2C%0A{{ share_url_encoded }}" title="Share by email" aria-label="Share by email">
+  <span class="resp-sharing-button resp-sharing-button--email" aria-hidden="true">
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M22 4H2C.9 4 0 4.9 0 6v12c0 1.1.9 2 2 2h20c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zM7.25 14.43l-3.5 2c-.08.05-.17.07-.25.07-.17 0-.34-.1-.43-.25-.14-.24-.06-.55.18-.68l3.5-2c.24-.14.55-.06.68.18.14.24.06.55-.18.68zm4.75.07c-.1 0-.2-.03-.27-.08l-8.5-5.5c-.23-.15-.3-.46-.15-.7.15-.22.46-.3.7-.14L12 13.4l8.23-5.32c.23-.15.54-.08.7.15.14.23.07.54-.16.7l-8.5 5.5c-.08.04-.17.07-.27.07zm8.93 1.75c-.1.16-.26.25-.43.25-.08 0-.17-.02-.25-.07l-3.5-2c-.24-.13-.32-.44-.18-.68s.44-.32.68-.18l3.5 2c.24.13.32.44.18.68z"/></svg>
-    </div>
-  </div>
+  </span>
 </a>
